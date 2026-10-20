@@ -32,7 +32,8 @@ The first NIBL was published in Dr. Dobb's Journal [7]. An excerpt is found in t
 NIBLE is practically identical to NIBL except that the program runs in page 1 of the SC/MP memory space. Due to this several things had to be changed. I adapted the source for the mentioned macro assembler.
 
 #### NIBLFP
-This program was written by me in the years 1976 - 1986 as floating point extension for the above mentioned NIBL and NIBLE, it covers the address range from hex D000 to FFFF. The resurrected version starts with a program entry point at hex DFC0. The binary and a newly generated .hex file in Intel Hex format can be found in directory NIBLFP_ORIG.</br>
+This program was written by me in the years 1976 - 1986 as floating point extension for the above mentioned NIBL and NIBLE, it covers the address range from hex D000 to FFFF. The resurrected version starts with a program entry point at hex DFC0. The binary and a newly generated .hex file in Intel Hex format can be found in directory NIBLFP_ORIG, which 
+contains the version 7.8 and the later 7.9 version. Even further details regarding the  implementation can be found here, as well as informations how to transfer the scanned originals into binary code.</br>
 Due to existence of the mentioned macro assembler the code was rewritten (as version 7.10), so that the program can start now at hex D000, but beside that, was intended from historical reasons to be left largely unchanged.
 
 The floating-point routines were originally an adapted 1-to-1 translation from source code for the 6502, released in 1976 [8] and written by Roy Rankin and Steve Wozniak. I leave some information extracted from the original article in the belonging subdirectory, especially an assembled listing and the binary code.
@@ -51,13 +52,14 @@ To start an emulator session with the provided files, use either
 ```
 $ ./scmp_curses.py MONITOR C000
 $ ./scmp_curses.py NIBL 0000
-$ ./scmp_curses.py NIBLFP D000 '["E4C0","E42F"]'
+$ ./scmp_curses.py NIBLFP D000 DFC0
+$ ./scmp_curses.py NIBLFP D000 D000 '["E4C0","E42F"]'
 $ ./scmp_curses.py NIBLFP D000
 ```
 Values in brackets are optional breakpoints as hexadecimal numbers.</br>
-To load an existing BASIC program from ancient times open the file in an editor, choose 'Edit' 'Select All' and 'Copy' to get the whole program into the clipboard. Start the desired BASIC and paste the content of the clipboard with Ctrl-Shift-V (console under Linux). The code will be accepted.</br>
+To load an existing BASIC program from ancient times open the file in an editor, choose 'Edit' 'Select All' and 'Copy' to get the whole program into the clipboard. Start the desired BASIC and paste the content of the clipboard with Ctrl-Shift-V (valid commands for the console under Linux). The code will be accepted.</br>
 Since the emulator can generate snapshot files (s option), read that into page 1 (r option). At start NIBLFP will detect that there is still a program from earlier sessions. This will be a method to exchange BASIC programs from one computer to another.</br>
-For NIBL respective NIBLE a calendar program in BASIC is included. NIBLFP enthusiasts use KALENDA.BAS (german) or CALENDA.BAS (english) for the same purpose.
+For NIBL respective NIBLE a calendar program in BASIC is included. NIBLFP enthusiasts use KALENDA.BAS (german) or CALENDA.BAS (english) for the same purpose. Also a lunar landing can be done with LUNAR.BAS as simulation.
 
 ### Tools
 The hardware built-in a 19" rack was lost but the program survived several moves as a hexdump listing in paper form. So own tools had to be written for the resurrection of the original, they are gathered in this folder.

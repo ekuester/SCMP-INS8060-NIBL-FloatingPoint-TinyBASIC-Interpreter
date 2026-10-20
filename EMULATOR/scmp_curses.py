@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 # curses example: <https://gist.github.com/claymcleod/b670285f334acd56ad1c>
 # give breakpoints as argument in JSON format on command line
-# change file to read in line 285
-# last update: Thu 30, July 2026
+# last update: Tue 20, October 2026
 
 import curses, binascii, json, os, re, sys
 from scmp import CScmp
@@ -10,7 +9,7 @@ from scmp import CScmp
 def greeting():
     print("SC/MP simple emulator by Sipke de Wal (Henry Mason)")
     print("<http://xgistor-echo.scorchingbay.nz/files/SCMPNIBL/>")
-    print("rewritten for python > 3.9 and curses May 2023")
+    print("rewritten for python > 3.9 and curses May 2023, October 2026")
     print("by Erich Küster, Krefeld / Germany")
 
 def usage():
@@ -18,6 +17,7 @@ def usage():
     print("put optional breakpoints into '[]', use hexadecimal numbers")
     print("Example: ./scmp_curses.py NIBLFP D000 DFC0 '[\"D01F\",\"D500\"]'")
     print("file can be in Intel HEX or binary format.")
+    print("define start and end for read here in lines 312f.")
     quit()
 
 def RenderStatus(stdscr, opcode, s):
@@ -39,6 +39,7 @@ def emulate(stdscr, debug):
     k = 0
     cursor_x = 0
     cursor_y = 1
+    stdscr = curses.initscr()
     # Clear and refresh the screen for a blank canvas
     stdscr.clear()
     # read standard screen dimensions
@@ -189,6 +190,9 @@ def decode(hexlines):
         if gap > 0:
             fill_bytes = ([255]*gap)
             h_bytes.extend(fill_bytes)
+    # do not forget last line
+    l = len(gaps)
+    h_bytes.extend(binascii.unhexlify(lines[l]))
     # return load address and binary as byte array
     load = addresses[0]
     return load, h_bytes
@@ -295,25 +299,28 @@ while not inp_len:
         print(f'{len(s_bytes):4x} {i:4X} bytes copied to address hex {load:4X}')
         inp_len = 0
     elif choice[0] == "r":
-        # read BASIC program into page 1
+        # read bytes out of snap file
         file_snap = base + ".snap"
         file_stats = os.stat(file_snap)
         print(f'Will read file {file_snap} with {file_stats.st_size} Bytes')
         with open(file_snap, "rb") as snap_f:
             snap_bytes = bytearray(snap_f.read())
             # read in bytes from snap file
-            # offsets: page 0 is 0, page 1 is 4096, actually read 8192 bytes from 0 on
-            offset = 0
-            s_bytes = snap_bytes[offset:8192]
+            # offsets: page 0 is 0, page 1 is 4096, and so on
+            # actually page 3
+            offset = 3*4096
+            terminus = offset+4096
+            s_bytes = snap_bytes[offset:terminus]
             for i, byte in enumerate(s_bytes):
                 s_memory[offset + i] = byte
-            print(f'{i+1} bytes copied')
+            print(f'{i+1} bytes copied to page {offset/4096}')
         inp_len = 0
     elif choice[0] == "s":
         snapshot = True
         print("will make a snapshot at exit")
         inp_len = 0
     elif choice[0] == "d":
+        # execute in single steps
         debug = True
         break
     elif choice[0] == "t":
