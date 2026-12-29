@@ -14,7 +14,7 @@ def usage():
     print("example: bin2Intel_HEX kalenda 1000 32 > kalenda.hex")
     print("check last line in file at web address")
     print("https://www.fischl.de/hex_checksum_calculator/")
-    print("Erich Küster August 2023")
+    print("Erich Küster August 2023, November 2026")
     quit()
 
 argc = len(sys.argv)
@@ -57,6 +57,8 @@ for line in hex_lines:
     # add one for two's complement
     checksum = (hex_bytes_sum + 1) % 256
     line_bytes.append(f":{check}{checksum:02X}")
+# end of file marker
+line_bytes.append(":00000001FF")
 chkfile = base + ".hex"
 print(f"Checked file: {chkfile}")
 with open(chkfile, "w") as chk_f:

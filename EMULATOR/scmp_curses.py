@@ -286,7 +286,7 @@ while not inp_len:
         if choice[0] == "k" :
             file_hex = "kbplus.hex"
         else:
-            file_hex = "KALENDA.hex"
+            file_hex = "CALENDA.hex"
         file_stats = os.stat(file_hex)
         print(f'Will load file {file_hex} with {file_stats.st_size} Bytes')
         h_lines = []

@@ -147,6 +147,7 @@ e.g.
  56ALT234
 
 ```
+**CAVEAT:** Many Basics use the '+' sign for concatenation, not here...
 
 String Comparison
 -----------------
